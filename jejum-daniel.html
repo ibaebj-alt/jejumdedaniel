@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Livro Jejum de Daniel – Construindo um Legado | Igreja Batista Aliança Eterna</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --teal: #0f7e6a; --teal-dark: #085041; --teal-light: #1D9E75;
+    --teal-pale: #E1F5EE; --warm-bg: #f0ede8; --warm-mid: #d9d5cc;
+    --text-dark: #1a1a18; --text-muted: #5a5a56; --white: #ffffff; --gold: #c8a84b;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--warm-bg); color: var(--text-dark); overflow-x: hidden; }
+
+  .hero { position: relative; min-height: 100vh; background: var(--warm-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; padding: 3rem 2rem 5rem; }
+  .hero-arch { position: absolute; bottom: -10%; left: 50%; transform: translateX(-50%); width: 130vw; max-width: 1400px; aspect-ratio: 2/1; border-radius: 50% 50% 0 0; background: radial-gradient(ellipse at center, var(--warm-mid) 0%, transparent 70%); opacity: 0.6; pointer-events: none; }
+  .hero-arch-inner { position: absolute; bottom: -15%; left: 50%; transform: translateX(-50%); width: 95vw; max-width: 1000px; aspect-ratio: 2/1; border-radius: 50% 50% 0 0; background: radial-gradient(ellipse at center, var(--warm-mid) 0%, transparent 80%); opacity: 0.5; pointer-events: none; }
+  .badge-series { position: absolute; top: 2.5rem; left: 2.5rem; width: 90px; height: 90px; }
+  .badge-circle { width: 90px; height: 90px; border-radius: 50%; border: 3px dashed var(--teal); display: flex; align-items: center; justify-content: center; animation: spin-slow 20s linear infinite; position: relative; }
+  .badge-circle svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .badge-inner { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .badge-number { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--teal); line-height: 1; }
+  .badge-label { font-size: 10px; font-weight: 600; color: var(--teal); letter-spacing: 0.08em; text-transform: uppercase; }
+  @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .hero-subtitle-script { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(1.4rem, 3vw, 2.2rem); color: var(--teal); margin-bottom: 0.2rem; animation: fadeDown 0.8s ease both; }
+  .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(5rem, 15vw, 11rem); line-height: 0.88; color: var(--teal-dark); text-align: center; animation: fadeDown 0.9s ease 0.1s both; }
+  .hero-title .line-accent { display: inline-block; background: var(--teal); height: 12px; width: 120px; vertical-align: middle; margin: 0 8px; border-radius: 2px; }
+  .hero-tagline { font-size: clamp(0.85rem, 1.5vw, 1rem); letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); font-weight: 600; margin-top: 1.5rem; animation: fadeDown 1s ease 0.2s both; }
+  .hero-cta-group { margin-top: 2.5rem; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; animation: fadeDown 1s ease 0.35s both; }
+  .btn-primary { display: inline-block; background: var(--teal); color: var(--white); font-weight: 600; font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 1rem 3rem; border-radius: 4px; text-decoration: none; transition: background 0.2s, transform 0.15s; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+  .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); }
+  .stock-badge { display: inline-flex; align-items: center; gap: 6px; background: #fff3cd; border: 1px solid #c8a84b; color: #7a5c0a; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 14px; border-radius: 3px; animation: pulse 2.5s ease-in-out infinite; }
+  .stock-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.65} }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-18px)} to{opacity:1;transform:translateY(0)} }
+
+  .skyline-bar { background: var(--teal); overflow: hidden; line-height: 0; }
+  .skyline-bar svg { display: block; width: 100%; }
+
+  .section-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); font-weight: 600; margin-bottom: 0.8rem; display: block; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 6vw, 4rem); color: var(--teal-dark); line-height: 1; margin-bottom: 1.5rem; }
+  .section-body { font-size: 1.05rem; line-height: 1.8; color: var(--text-muted); }
+  .section-body p+p { margin-top: 1rem; }
+
+  .features-bg { background: var(--teal-dark); padding: 5rem 2rem; }
+  .features-inner { max-width: 900px; margin: 0 auto; }
+  .features-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem,5vw,3.2rem); color: var(--white); margin-bottom: 3rem; }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 1.5rem; }
+  .feature-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; padding: 1.5rem; }
+  .feature-icon { width: 38px; height: 38px; background: var(--teal-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-size: 18px; }
+  .feature-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.35rem; color: var(--white); margin-bottom: 0.4rem; }
+  .feature-card p { font-size: 0.88rem; color: rgba(255,255,255,0.65); line-height: 1.65; }
+
+  .pricing-section { background: var(--warm-bg); padding: 5rem 2rem; }
+  .pricing-card { max-width: 520px; margin: 0 auto; background: var(--white); border: 2px solid var(--teal); border-radius: 10px; padding: 2.5rem 2rem; text-align: center; position: relative; box-shadow: 0 8px 32px rgba(15,126,106,0.15); }
+  .pricing-tag { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); background: var(--teal); color: var(--white); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 18px; border-radius: 3px; white-space: nowrap; }
+  .pricing-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--teal-dark); margin-bottom: 0.3rem; }
+  .pricing-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+  .pricing-amount { font-family: 'Bebas Neue', sans-serif; font-size: 5rem; color: var(--teal); line-height: 1; }
+  .pricing-amount .prefix { font-size: 2rem; vertical-align: super; }
+  .pricing-perunit { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .stock-warning { display: flex; align-items: center; justify-content: center; gap: 6px; background: #fff8e7; border: 1px solid var(--gold); border-radius: 4px; padding: 10px 16px; margin: 1.2rem 0 1.8rem; font-size: 0.82rem; font-weight: 600; color: #7a5c0a; text-transform: uppercase; letter-spacing: 0.06em; }
+  .divider { border: none; border-top: 1px solid var(--warm-mid); margin: 1.5rem 0; }
+  .checklist { list-style: none; text-align: left; margin-bottom: 1.5rem; }
+  .checklist li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; color: var(--text-muted); padding: 5px 0; line-height: 1.5; }
+  .check-icon { width: 18px; height: 18px; border-radius: 50%; background: var(--teal-pale); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .check-icon svg { width: 10px; height: 10px; }
+
+  .dates-bar { background: var(--teal); padding: 2.5rem 2rem; text-align: center; }
+  .dates-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.7); font-weight: 600; margin-bottom: 0.4rem; }
+  .dates-value { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem,5vw,3rem); color: var(--white); letter-spacing: 0.06em; }
+
+  footer { background: var(--teal-dark); padding: 2.5rem 2rem; text-align: center; }
+  .footer-logo { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 0.8rem; }
+  .footer-name { font-size: 0.9rem; color: rgba(255,255,255,0.9); font-weight: 500; }
+  .footer-sub { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+  .footer-admin-link { font-size: 0.68rem; color: rgba(255,255,255,0.15); text-decoration: none; margin-top: 1.2rem; display: inline-block; }
+  .footer-admin-link:hover { color: rgba(255,255,255,0.4); }
+
+  /* ── MODAL ── */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1000; align-items: center; justify-content: center; padding: 1rem; }
+  .modal-overlay.active { display: flex; }
+  .modal-box { background: var(--white); border-radius: 14px; padding: 2rem; max-width: 480px; width: 100%; max-height: 92vh; overflow-y: auto; position: relative; animation: modalIn 0.22s ease; }
+  @keyframes modalIn { from{opacity:0;transform:scale(0.95) translateY(12px)} to{opacity:1;transform:scale(1) translateY(0)} }
+  .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; line-height: 1; }
+  .modal-title { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--teal-dark); margin-bottom: 0.3rem; }
+  .modal-subtitle { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.5; }
+
+  /* STEPS */
+  .steps-bar { display: flex; align-items: center; justify-content: center; gap: 0; margin-bottom: 1.5rem; }
+  .step-item { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #ccc; }
+  .step-item.active { color: var(--teal); }
+  .step-item.done { color: var(--teal-light); }
+  .step-dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; }
+  .step-line { width: 36px; height: 2px; background: #e0e0e0; margin: 0 6px; }
+  .step-line.done { background: var(--teal-light); }
+
+  /* FORM */
+  .form-group { margin-bottom: 1.1rem; }
+  .form-group label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-dark); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 5px; }
+  .form-group input { width: 100%; padding: 0.7rem 0.9rem; border: 1.5px solid var(--warm-mid); border-radius: 6px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; color: var(--text-dark); background: #fafafa; transition: border-color 0.2s; }
+  .form-group input:focus { outline: none; border-color: var(--teal); background: var(--white); }
+
+  /* QTY */
+  .qty-row { display: flex; align-items: stretch; border: 1.5px solid var(--warm-mid); border-radius: 6px; overflow: hidden; }
+  .qty-btn { background: var(--teal-pale); border: none; width: 48px; font-size: 1.4rem; color: var(--teal-dark); cursor: pointer; font-weight: 700; transition: background 0.15s; flex-shrink: 0; }
+  .qty-btn:hover { background: #b8e4d4; }
+  .qty-display { flex: 1; text-align: center; border: none; border-left: 1.5px solid var(--warm-mid); border-right: 1.5px solid var(--warm-mid); padding: 0.7rem 0; font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--teal-dark); background: var(--white); }
+
+  /* TOTAL */
+  .total-box { background: var(--teal-pale); border: 1.5px solid var(--teal-light); border-radius: 8px; padding: 1rem 1.2rem; margin: 1.2rem 0; display: flex; align-items: center; justify-content: space-between; }
+  .total-left .total-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--teal-dark); }
+  .total-left .total-calc { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; }
+  .total-value { font-family: 'Bebas Neue', sans-serif; font-size: 2.4rem; color: var(--teal); line-height: 1; }
+
+  /* PIX */
+  .pix-box { background: #f0fdf8; border: 2px solid var(--teal-light); border-radius: 10px; padding: 1.5rem; text-align: center; margin-bottom: 1.2rem; }
+  .pix-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--teal-dark); margin-bottom: 0.5rem; }
+  .pix-key-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 4px; }
+  .pix-key { font-size: 1rem; font-weight: 600; color: var(--teal-dark); background: var(--white); border: 1.5px dashed var(--teal); border-radius: 6px; padding: 0.5rem 1rem; display: inline-block; margin-bottom: 0.5rem; word-break: break-all; }
+  .pix-copy-btn { background: none; border: 1px solid var(--teal); color: var(--teal); font-size: 0.78rem; font-weight: 600; padding: 4px 14px; border-radius: 4px; cursor: pointer; margin-bottom: 0.8rem; transition: background 0.15s; font-family: 'DM Sans', sans-serif; }
+  .pix-copy-btn:hover { background: var(--teal-pale); }
+  .pix-amount-box { background: var(--teal); color: var(--white); border-radius: 6px; padding: 0.6rem 1.5rem; display: inline-block; font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.04em; }
+  .pix-instructions { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; margin-top: 0.8rem; }
+
+  /* COMPROVANTE */
+  .comprovante-section { background: var(--white); border: 1.5px solid var(--warm-mid); border-radius: 8px; padding: 1.3rem; text-align: center; }
+  .comprovante-title { font-weight: 600; font-size: 0.95rem; color: var(--text-dark); margin-bottom: 0.3rem; }
+  .comprovante-desc { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.55; }
+  .btn-whatsapp { display: inline-flex; align-items: center; gap: 8px; background: #25D366; color: var(--white); font-weight: 600; font-size: 0.9rem; padding: 0.75rem 1.5rem; border-radius: 6px; text-decoration: none; transition: background 0.2s; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+  .btn-whatsapp:hover { background: #1aab52; }
+  .wpp-icon { width: 20px; height: 20px; }
+
+  /* ADMIN OVERLAY */
+  .admin-overlay { display: none; position: fixed; inset: 0; background: #090e0c; z-index: 2000; overflow-y: auto; }
+  .admin-overlay.active { display: block; }
+
+  /* LOGIN */
+  .admin-login-wrap { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 2rem; }
+  .admin-login-card { background: #0f1a16; border: 1px solid #1D9E75; border-radius: 14px; padding: 2.5rem 2rem; max-width: 380px; width: 100%; }
+  .admin-login-logo { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--teal-light); margin-bottom: 0.2rem; }
+  .admin-login-sub { font-size: 0.8rem; color: rgba(255,255,255,0.35); margin-bottom: 2rem; }
+  .admin-field { margin-bottom: 1rem; }
+  .admin-field label { display: block; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); margin-bottom: 5px; }
+  .admin-field input { width: 100%; padding: 0.7rem 0.9rem; border: 1px solid rgba(29,158,117,0.4); border-radius: 6px; background: #0a120f; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 0.95rem; }
+  .admin-field input:focus { outline: none; border-color: var(--teal-light); }
+  .admin-err { color: #f09595; font-size: 0.8rem; margin-bottom: 0.8rem; display: none; }
+  .btn-admin-login { width: 100%; background: var(--teal); color: var(--white); border: none; border-radius: 6px; padding: 0.85rem; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 1rem; cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em; transition: background 0.2s; }
+  .btn-admin-login:hover { background: var(--teal-dark); }
+  .btn-back-site { background: none; border: none; color: rgba(255,255,255,0.25); font-size: 0.75rem; cursor: pointer; margin-top: 1rem; display: block; width: 100%; text-align: center; font-family: 'DM Sans', sans-serif; }
+
+  /* PANEL */
+  .admin-panel { display: none; min-height: 100vh; }
+  .admin-panel.active { display: block; }
+  .admin-header { background: #0d1612; border-bottom: 1px solid rgba(29,158,117,0.3); padding: 1.2rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+  .admin-header-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--teal-light); }
+  .admin-header-sub { font-size: 0.72rem; color: rgba(255,255,255,0.35); margin-top: 2px; }
+  .btn-logout { background: transparent; border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.4); font-size: 0.78rem; padding: 5px 14px; border-radius: 4px; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+  .btn-logout:hover { border-color: #f09595; color: #f09595; }
+  .admin-stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 1rem; padding: 1.5rem 2rem; max-width: 900px; margin: 0 auto; }
+  .stat-card { background: #111a17; border: 1px solid rgba(29,158,117,0.3); border-radius: 8px; padding: 1rem 1.2rem; }
+  .stat-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.35); margin-bottom: 4px; }
+  .stat-value { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--teal-light); line-height: 1; }
+  .stat-unit { font-size: 0.7rem; color: rgba(255,255,255,0.25); }
+  .admin-table-wrap { max-width: 900px; margin: 0 auto; padding: 0 2rem 3rem; }
+  .admin-section-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--teal-light); margin-bottom: 1rem; }
+  .admin-filter { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+  .filter-btn { background: #111a17; border: 1px solid rgba(29,158,117,0.35); color: rgba(255,255,255,0.45); font-size: 0.74rem; font-weight: 600; padding: 5px 14px; border-radius: 4px; cursor: pointer; transition: all 0.15s; font-family: 'DM Sans', sans-serif; }
+  .filter-btn.active, .filter-btn:hover { background: var(--teal); color: var(--white); border-color: var(--teal); }
+  .admin-empty { text-align: center; color: rgba(255,255,255,0.2); font-size: 0.9rem; padding: 3rem; }
+
+  /* ORDER CARDS */
+  .order-card { background: #111a17; border: 1px solid #192e24; border-radius: 8px; padding: 1rem 1.3rem; margin-bottom: 0.7rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; transition: border-color 0.2s; }
+  .order-card.verified-card { border-color: rgba(29,158,117,0.5); }
+  .order-info { flex: 1; min-width: 160px; }
+  .order-name { font-weight: 600; color: rgba(255,255,255,0.9); font-size: 0.95rem; }
+  .order-phone { font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+  .order-date { font-size: 0.68rem; color: rgba(255,255,255,0.2); margin-top: 3px; }
+  .order-qty-wrap { text-align: center; }
+  .order-qty-num { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--teal-light); line-height: 1; }
+  .order-qty-label { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.07em; color: rgba(255,255,255,0.25); }
+  .order-total-wrap { text-align: right; }
+  .order-total-num { font-family: 'Bebas Neue', sans-serif; font-size: 1.35rem; color: var(--teal-light); }
+  .order-total-label { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.07em; color: rgba(255,255,255,0.25); }
+  .order-status { padding: 4px 12px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .status-pending { background: #231900; color: var(--gold); border: 1px solid var(--gold); }
+  .status-verified { background: #071a10; color: #5DCAA5; border: 1px solid #1D9E75; }
+  .btn-verify { background: var(--teal); border: none; color: var(--white); font-size: 0.76rem; font-weight: 700; padding: 6px 16px; border-radius: 4px; cursor: pointer; text-transform: uppercase; letter-spacing: 0.06em; font-family: 'DM Sans', sans-serif; transition: background 0.15s; white-space: nowrap; }
+  .btn-verify:hover { background: var(--teal-dark); }
+  .btn-unverify { background: transparent; border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.25); font-size: 0.7rem; padding: 5px 12px; border-radius: 4px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+  .btn-unverify:hover { border-color: #f09595; color: #f09595; }
+
+  @media (max-width: 600px) {
+    .badge-series { top: 1rem; left: 1rem; width: 70px; height: 70px; }
+    .badge-circle { width: 70px; height: 70px; }
+    .badge-number { font-size: 20px; }
+    .hero { padding: 6rem 1.5rem 4rem; }
+    .order-card { flex-direction: column; align-items: flex-start; }
+    .order-total-wrap { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-arch"></div>
+  <div class="hero-arch-inner"></div>
+  <div class="badge-series">
+    <div class="badge-circle">
+      <svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+        <defs><path id="cp" d="M 45,45 m -28,0 a 28,28 0 1,1 56,0 a 28,28 0 1,1 -56,0"/></defs>
+        <text font-family="DM Sans,sans-serif" font-size="8" fill="#0f7e6a" font-weight="600" letter-spacing="2">
+          <textPath href="#cp">SÉRIE ANUAL DE MENSAGENS • SÉRIE ANUAL • </textPath>
+        </text>
+      </svg>
+      <div class="badge-inner"><span class="badge-number">21</span><span class="badge-label">DIAS</span></div>
+    </div>
+  </div>
+  <p class="hero-subtitle-script">Jejum de Daniel</p>
+  <h1 class="hero-title">CONS<span class="line-accent"></span><br>TRUIN<br>DO UM<span class="line-accent" style="width:80px"></span><br>LEGADO</h1>
+  <p class="hero-tagline">11 a 31 de Maio · Livro Devocional</p>
+  <div class="hero-cta-group">
+    <div class="stock-badge"><span class="stock-dot"></span>Estoque limitado — garanta já o seu!</div>
+    <button class="btn-primary" onclick="openModal()">Quero meu livro</button>
+    <p style="font-size:0.82rem;color:var(--text-muted);text-align:center;">Por apenas <strong style="color:var(--teal-dark);font-size:1.1rem;">R$ 25,00</strong> · Quantidade limitada</p>
+  </div>
+</section>
+
+<!-- SKYLINE -->
+<div class="skyline-bar">
+  <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <rect width="1440" height="80" fill="#f0ede8"/>
+    <path d="M0,80 L0,55 L30,55 L30,40 L50,40 L50,55 L80,55 L80,45 L100,45 L100,30 L120,30 L120,45 L140,45 L140,55 L160,55 L160,35 L180,35 L180,20 L200,20 L200,35 L220,35 L220,55 L250,55 L250,42 L270,42 L270,55 L300,55 L300,40 L320,40 L320,25 L340,25 L340,40 L360,40 L360,55 L390,55 L390,45 L410,45 L410,32 L430,32 L430,45 L450,45 L450,55 L480,55 L480,38 L500,38 L500,22 L520,22 L520,38 L540,38 L540,50 L560,50 L560,38 L580,38 L580,55 L610,55 L610,42 L630,42 L630,55 L660,55 L660,40 L680,40 L680,28 L700,28 L700,40 L720,40 L720,55 L750,55 L750,45 L770,45 L770,55 L800,55 L800,42 L820,42 L820,30 L840,30 L840,42 L860,42 L860,55 L890,55 L890,38 L910,38 L910,55 L940,55 L940,45 L960,45 L960,32 L980,32 L980,45 L1000,45 L1000,55 L1030,55 L1030,40 L1050,40 L1050,55 L1080,55 L1080,42 L1100,42 L1100,28 L1120,28 L1120,42 L1140,42 L1140,55 L1170,55 L1170,38 L1190,38 L1190,55 L1220,55 L1220,45 L1240,45 L1240,35 L1260,35 L1260,45 L1280,45 L1280,55 L1310,55 L1310,40 L1330,40 L1330,55 L1360,55 L1360,42 L1380,42 L1380,55 L1440,55 L1440,80 Z" fill="#0f7e6a"/>
+  </svg>
+</div>
+
+<!-- SOBRE -->
+<div style="background:var(--teal)">
+  <div style="max-width:900px;margin:0 auto;padding:4rem 2rem">
+    <span class="section-label" style="color:rgba(255,255,255,0.65)">Sobre o livro</span>
+    <h2 class="section-title" style="color:#fff">Um guia para 21 dias de transformação</h2>
+    <div class="section-body" style="color:rgba(255,255,255,0.8)">
+      <p>O livro devocional <strong style="color:#fff">Construindo um Legado</strong> foi preparado especialmente para acompanhar cada membro da Igreja Batista Aliança Eterna durante os 21 dias do Jejum de Daniel, de 11 a 31 de maio.</p>
+      <p>A cada dia você encontrará uma palavra de edificação, passagens bíblicas, espaço para reflexão e orientações práticas para viver o jejum com profundidade espiritual — construindo um legado de fé que permanecerá.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features-bg">
+  <div class="features-inner">
+    <h2 class="features-title">O que você encontra dentro do livro</h2>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon">📖</div><h3>21 Devocionais Diários</h3><p>Uma mensagem exclusiva para cada dia do jejum, com base bíblica sólida e aplicação prática.</p></div>
+      <div class="feature-card"><div class="feature-icon">🙏</div><h3>Guia de Oração</h3><p>Direcionamentos de oração para cada etapa, ajudando você a focar e aprofundar sua comunhão com Deus.</p></div>
+      <div class="feature-card"><div class="feature-icon">✍️</div><h3>Espaço para Anotações</h3><p>Páginas para registro pessoal — anote revelações, respostas de oração e o que Deus tem falado ao seu coração.</p></div>
+      <div class="feature-card"><div class="feature-icon">🏛️</div><h3>Série Anual de Mensagens</h3><p>Parte da série anual da Igreja Batista Aliança Eterna, com mensagens que constroem um legado de geração em geração.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- DATAS -->
+<div class="dates-bar"><p class="dates-label">Período do Jejum</p><p class="dates-value">11 A 31 DE MAIO</p></div>
+
+<!-- PRICING -->
+<div class="pricing-section" id="comprar">
+  <div style="text-align:center;margin-bottom:2.5rem">
+    <span class="section-label" style="display:inline-block">Adquira seu exemplar</span>
+    <h2 class="section-title" style="text-align:center">Garanta já o seu livro</h2>
+    <p style="color:var(--text-muted);font-size:0.95rem;max-width:480px;margin:0 auto">A quantidade de exemplares é limitada. Não perca a chance de ter este guia essencial para os 21 dias.</p>
+  </div>
+  <div class="pricing-card">
+    <div class="pricing-tag">⚠ Estoque limitado</div>
+    <p class="pricing-title">Livro Devocional</p>
+    <p class="pricing-desc">Jejum de Daniel — Construindo um Legado</p>
+    <div class="pricing-amount"><span class="prefix">R$</span>25</div>
+    <p class="pricing-perunit">por exemplar · edição impressa</p>
+    <div class="stock-warning"><span>⚡</span>Unidades se esgotando — garanta o seu!</div>
+    <hr class="divider">
+    <ul class="checklist">
+      <li><div class="check-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#0f7e6a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>21 devocionais — um para cada dia do jejum</li>
+      <li><div class="check-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#0f7e6a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Guia de oração e reflexão bíblica diária</li>
+      <li><div class="check-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#0f7e6a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Páginas de anotação pessoal</li>
+      <li><div class="check-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#0f7e6a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Parte da Série Anual de Mensagens — Igreja Batista Aliança Eterna</li>
+      <li><div class="check-icon"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#0f7e6a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Edição impressa — ideal para colecionar e presentear</li>
+    </ul>
+    <button class="btn-primary" onclick="openModal()" style="width:100%">Quero meu livro por R$ 25,00</button>
+    <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.8rem;text-align:center">Retire na Igreja Batista Aliança Eterna · Enquanto durar o estoque</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="11" y="2" width="6" height="24" rx="2" fill="white"/><rect x="2" y="9" width="24" height="6" rx="2" fill="white"/></svg>
+    <p class="footer-name">Igreja Batista Aliança Eterna</p>
+  </div>
+  <p class="footer-sub">Jejum de Daniel · Construindo um Legado · 11 a 31 de Maio</p>
+  <a href="#" class="footer-admin-link" onclick="openAdmin(event)">Área restrita</a>
+</footer>
+
+<!-- ══════════════════════════════════ -->
+<!--  MODAL: FORMULÁRIO + PIX          -->
+<!-- ══════════════════════════════════ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">×</button>
+
+    <div class="steps-bar">
+      <div class="step-item active" id="s1"><div class="step-dot">1</div><span>Pedido</span></div>
+      <div class="step-line" id="sline"></div>
+      <div class="step-item" id="s2"><div class="step-dot">2</div><span>Pagamento</span></div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div id="stepForm">
+      <p class="modal-title">Reservar Livro</p>
+      <p class="modal-subtitle">Preencha seus dados e escolha quantos livros deseja.</p>
+      <div class="form-group">
+        <label>Nome completo</label>
+        <input type="text" id="inputNome" placeholder="Seu nome completo">
+      </div>
+      <div class="form-group">
+        <label>WhatsApp</label>
+        <input type="tel" id="inputPhone" placeholder="(31) 99999-9999">
+      </div>
+      <div class="form-group">
+        <label>Quantidade de livros</label>
+        <div class="qty-row">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <div class="qty-display" id="qtyDisplay">1</div>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+      <div class="total-box">
+        <div class="total-left">
+          <div class="total-label">Total a pagar</div>
+          <div class="total-calc" id="totalCalc">1 livro × R$ 25,00</div>
+        </div>
+        <div class="total-value" id="totalValue">R$ 25,00</div>
+      </div>
+      <button class="btn-primary" style="width:100%;margin-top:0.5rem" onclick="goToPix()">Continuar para pagamento →</button>
+      <p style="font-size:0.72rem;color:var(--text-muted);text-align:center;margin-top:0.6rem">Você verá os dados do PIX na próxima etapa.</p>
+    </div>
+
+    <!-- STEP 2 -->
+    <div id="stepPix" style="display:none">
+      <p class="modal-title">Pagar via PIX</p>
+      <p class="modal-subtitle" id="pixSubtitle">Realize o pagamento com a chave abaixo.</p>
+      <div class="pix-box">
+        <p class="pix-title">Chave PIX</p>
+        <p class="pix-key-label">E-mail</p>
+        <p class="pix-key">luizamaral198@outlook.com</p>
+        <button class="pix-copy-btn" id="copyBtn" onclick="copyPix()">📋 Copiar chave PIX</button>
+        <p class="pix-key-label" style="margin-top:0.5rem">Valor exato a pagar</p>
+        <div class="pix-amount-box" id="pixAmt">R$ 25,00</div>
+        <p class="pix-instructions">Abra o app do seu banco → PIX → Pagar com chave → Cole a chave acima → Confirme o valor e finalize o pagamento.</p>
+      </div>
+      <div class="comprovante-section">
+        <p class="comprovante-title">Já realizou o pagamento?</p>
+        <p class="comprovante-desc">Encaminhe o comprovante pelo WhatsApp para confirmar sua reserva e garantir a retirada do seu livro na igreja.</p>
+        <a id="wppLink" href="#" target="_blank" class="btn-whatsapp">
+          <svg class="wpp-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Enviar comprovante
+        </a>
+      </div>
+      <button onclick="backToForm()" style="background:none;border:none;color:var(--text-muted);font-size:0.8rem;cursor:pointer;margin-top:1rem;width:100%;text-align:center;font-family:'DM Sans',sans-serif">← Voltar e editar pedido</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!--  ADMIN                            -->
+<!-- ══════════════════════════════════ -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-login-wrap" id="adminLoginWrap">
+    <div class="admin-login-card">
+      <p class="admin-login-logo">Painel Admin</p>
+      <p class="admin-login-sub">Igreja Batista Aliança Eterna — Área restrita</p>
+      <div class="admin-field"><label>Usuário</label><input type="text" id="adminUser" placeholder="admin" autocomplete="username"></div>
+      <div class="admin-field"><label>Senha</label><input type="password" id="adminPass" placeholder="••••••••" autocomplete="current-password"></div>
+      <p class="admin-err" id="adminErr">Usuário ou senha incorretos.</p>
+      <button class="btn-admin-login" onclick="doLogin()">Entrar</button>
+      <button class="btn-back-site" onclick="closeAdmin()">← Voltar ao site</button>
+    </div>
+  </div>
+  <div class="admin-panel" id="adminPanel">
+    <div class="admin-header">
+      <div>
+        <p class="admin-header-title">Painel de Pedidos</p>
+        <p class="admin-header-sub">Livro Jejum de Daniel — Construindo um Legado</p>
+      </div>
+      <button class="btn-logout" onclick="doLogout()">Sair</button>
+    </div>
+    <div class="admin-stats" id="adminStats"></div>
+    <div class="admin-table-wrap">
+      <p class="admin-section-title">Inscritos</p>
+      <div class="admin-filter">
+        <button class="filter-btn active" onclick="filterOrders('all',this)">Todos</button>
+        <button class="filter-btn" onclick="filterOrders('pending',this)">Aguardando verificação</button>
+        <button class="filter-btn" onclick="filterOrders('verified',this)">Pagamento verificado</button>
+      </div>
+      <div id="ordersList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const PRICE = 25;
+  const PIX_KEY = 'luizamaral198@outlook.com';
+  const WPP = '5531999999999'; // ← SUBSTITUA pelo número real com DDI+DDD (somente números)
+  const ADMIN_USER = 'admin';
+  const ADMIN_PASS = 'aliancaeterna123';
+  const SK = 'jejum_daniel_orders_v2';
+  let qty = 1;
+  let curFilter = 'all';
+
+  function getOrders() { try { return JSON.parse(localStorage.getItem(SK)||'[]'); } catch(e){ return []; } }
+  function saveOrders(o) { localStorage.setItem(SK, JSON.stringify(o)); }
+
+  function changeQty(d) {
+    qty = Math.max(1, Math.min(99, qty + d));
+    document.getElementById('qtyDisplay').textContent = qty;
+    const t = qty * PRICE;
+    document.getElementById('totalCalc').textContent = qty + ' livro' + (qty>1?'s':'') + ' × R$ 25,00';
+    document.getElementById('totalValue').textContent = 'R$ ' + t.toFixed(2).replace('.',',');
+  }
+
+  function openModal() {
+    document.getElementById('modalOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    showStep(1);
+  }
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('modalOverlay').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+
+  function showStep(n) {
+    document.getElementById('stepForm').style.display = n===1?'block':'none';
+    document.getElementById('stepPix').style.display = n===2?'block':'none';
+    const s1=document.getElementById('s1'), s2=document.getElementById('s2'), sl=document.getElementById('sline');
+    if(n===1){ s1.className='step-item active'; s2.className='step-item'; sl.className='step-line'; }
+    else { s1.className='step-item done'; s2.className='step-item active'; sl.className='step-line done'; }
+  }
+
+  function goToPix() {
+    const nome = document.getElementById('inputNome').value.trim();
+    const phone = document.getElementById('inputPhone').value.trim();
+    if(!nome){ alert('Por favor, informe seu nome completo.'); return; }
+    if(!phone){ alert('Por favor, informe seu WhatsApp.'); return; }
+    const total = qty * PRICE;
+    const totalStr = 'R$ ' + total.toFixed(2).replace('.',',');
+
+    const orders = getOrders();
+    orders.unshift({ id: Date.now(), nome, phone, qty, total, date: new Date().toLocaleString('pt-BR'), verified: false });
+    saveOrders(orders);
+
+    document.getElementById('pixSubtitle').textContent = 'Olá, ' + nome + '! Realize o pagamento abaixo.';
+    document.getElementById('pixAmt').textContent = totalStr;
+    const msg = encodeURIComponent('Olá! Sou ' + nome + ' e realizei o pagamento de *' + totalStr + '* via PIX referente ao livro *Jejum de Daniel — Construindo um Legado* (' + qty + ' unidade' + (qty>1?'s':'') + '). Segue o comprovante em anexo!');
+    document.getElementById('wppLink').href = 'https://wa.me/' + WPP + '?text=' + msg;
+    showStep(2);
+    document.getElementById('modalBox').scrollTop = 0;
+  }
+
+  function backToForm() { showStep(1); }
+
+  function copyPix() {
+    navigator.clipboard.writeText(PIX_KEY).then(()=>{
+      const b = document.getElementById('copyBtn');
+      b.textContent='✅ Copiado!';
+      setTimeout(()=>{ b.textContent='📋 Copiar chave PIX'; }, 2000);
+    });
+  }
+
+  /* ADMIN */
+  function openAdmin(e) {
+    if(e) e.preventDefault();
+    document.getElementById('adminOverlay').classList.add('active');
+    document.getElementById('adminLoginWrap').style.display='flex';
+    document.getElementById('adminPanel').classList.remove('active');
+    document.getElementById('adminErr').style.display='none';
+    document.getElementById('adminUser').value='';
+    document.getElementById('adminPass').value='';
+    document.body.style.overflow='hidden';
+  }
+  function closeAdmin() { document.getElementById('adminOverlay').classList.remove('active'); document.body.style.overflow=''; }
+  function doLogin() {
+    if(document.getElementById('adminUser').value===ADMIN_USER && document.getElementById('adminPass').value===ADMIN_PASS){
+      document.getElementById('adminLoginWrap').style.display='none';
+      document.getElementById('adminPanel').classList.add('active');
+      renderPanel();
+    } else {
+      document.getElementById('adminErr').style.display='block';
+    }
+  }
+  function doLogout() { document.getElementById('adminPanel').classList.remove('active'); document.getElementById('adminLoginWrap').style.display='flex'; }
+  document.getElementById('adminUser').addEventListener('keydown',function(e){ if(e.key==='Enter') document.getElementById('adminPass').focus(); });
+  document.getElementById('adminPass').addEventListener('keydown',function(e){ if(e.key==='Enter') doLogin(); });
+
+  function renderPanel() {
+    const all = getOrders();
+    const list = curFilter==='all' ? all : curFilter==='verified' ? all.filter(o=>o.verified) : all.filter(o=>!o.verified);
+    const totalBooks = all.reduce((s,o)=>s+o.qty,0);
+    const totalRev = all.filter(o=>o.verified).reduce((s,o)=>s+o.total,0);
+    const pend = all.filter(o=>!o.verified).length;
+    document.getElementById('adminStats').innerHTML =
+      `<div class="stat-card"><div class="stat-label">Total de pedidos</div><div class="stat-value">${all.length}</div></div>
+       <div class="stat-card"><div class="stat-label">Livros reservados</div><div class="stat-value">${totalBooks}</div><div class="stat-unit">unidades</div></div>
+       <div class="stat-card"><div class="stat-label">Aguardando</div><div class="stat-value">${pend}</div></div>
+       <div class="stat-card"><div class="stat-label">Receita confirmada</div><div class="stat-value" style="font-size:1.4rem">R$&nbsp;${totalRev.toFixed(2).replace('.',',')}</div></div>`;
+    const el = document.getElementById('ordersList');
+    if(!list.length){ el.innerHTML='<div class="admin-empty">Nenhum pedido encontrado.</div>'; return; }
+    el.innerHTML = list.map(o=>`
+      <div class="order-card ${o.verified?'verified-card':''}" id="oc-${o.id}">
+        <div class="order-info">
+          <div class="order-name">${esc(o.nome)}</div>
+          <div class="order-phone">${esc(o.phone)}</div>
+          <div class="order-date">${o.date}</div>
+        </div>
+        <div class="order-qty-wrap">
+          <div class="order-qty-num">${o.qty}</div>
+          <div class="order-qty-label">livro${o.qty>1?'s':''}</div>
+        </div>
+        <div class="order-total-wrap">
+          <div class="order-total-num">R$ ${o.total.toFixed(2).replace('.',',')}</div>
+          <div class="order-total-label">total</div>
+        </div>
+        <div><span class="order-status ${o.verified?'status-verified':'status-pending'}">${o.verified?'✓ Verificado':'⏳ Pendente'}</span></div>
+        <div>
+          ${!o.verified
+            ? `<button class="btn-verify" onclick="verifyOrder(${o.id})">✓ Verificar pagamento</button>`
+            : `<button class="btn-unverify" onclick="unverifyOrder(${o.id})">Desfazer</button>`}
+        </div>
+      </div>`).join('');
+  }
+
+  function filterOrders(type, btn) {
+    curFilter = type;
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderPanel();
+  }
+  function verifyOrder(id) { const o=getOrders(); const f=o.find(x=>x.id===id); if(f){f.verified=true;saveOrders(o);renderPanel();} }
+  function unverifyOrder(id) { const o=getOrders(); const f=o.find(x=>x.id===id); if(f){f.verified=false;saveOrders(o);renderPanel();} }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+</script>
+</body>
+</html>
